@@ -1,0 +1,42 @@
+name: Browser Extension Release
+
+on:
+  push:
+    tags:
+    - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v6
+
+    - name: Get repository name
+      run: |
+        $repo_name = "${{ github.event.repository.name }}"
+        echo "repo_name=$repo_name" >> $env:GITHUB_ENV
+
+    - name: Create extension zip
+      run: |
+        New-Item -ItemType Directory -Force -Path dist
+        $zipName = "${{ env.repo_name }}_${{ github.ref_name }}.zip"
+        Compress-Archive -Path src/* -DestinationPath dist/$zipName
+        echo "zip_name=$zipName" >> $env:GITHUB_ENV
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ env.zip_name }}
+        path: dist/${{ env.zip_name }}
+
+    - name: Create GitHub Release
+      uses: softprops/action-gh-release@v2
+      with:
+        files: dist/${{ env.zip_name }}
+        generate_release_notes: true
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

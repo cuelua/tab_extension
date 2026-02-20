@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "轻标签",
+  "version": "0.1.0",
+  "description": "轻量级标签页扩展",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "设置背景",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "64": "./resources/images/logo.png"
+  }
+}

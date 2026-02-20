@@ -1,0 +1,35 @@
+#!/bin/sh
+
+# git config core.hooksPath .githooks
+
+shopt -s nocasematch
+msg_file=$1
+msg=$(cat "$msg_file")
+
+declare -A regex_sections=(
+  ["✨"]="^[ ]*(✨|新增|feat)(\\(.+\\))?([ ]|[:：][ ]?)"
+  ["🩹"]="^[ ]*(🩹|修复|fix)(\\(.+\\))?([ ]|[:：][ ]?)"
+  ["📚"]="^[ ]*(📚|文档|docs)(\\(.+\\))?([ ]|[:：][ ]?)"
+  ["🎨"]="^[ ]*(🎨|风格|style)(\\(.+\\))?([ ]|[:：][ ]?)"
+  ["🚀"]="^[ ]*(🚀|性能|perf)(\\(.+\\))?([ ]|[:：][ ]?)"
+  ["🧩"]="^[ ]*(🧩|配置|config)(\\(.+\\))?([ ]|[:：][ ]?)"
+  ["🌏"]="^[ ]*(🌏|语言|i18n)(\\(.+\\))?([ ]|[:：][ ]?)"
+  ["🍀"]="^[ ]*(🍀|杂项|chore)(\\(.+\\))?([ ]|[:：][ ]?)"
+)
+
+for category in "${!regex_sections[@]}"; do
+  regex=${regex_sections[$category]}
+  if [[ $msg =~ $regex ]]; then
+    # 删除匹配到的前缀（emoji/类型）
+    clean_msg=$(echo "$msg" | sed -E "s/$regex//I")
+    # 去掉开头和结尾所有空格
+    clean_msg=$(echo "$clean_msg" | sed -E 's/[ ]+/ /g; s/^[ ]+//; s/[ ]+$//')
+    # 强制统一格式：emoji + 一个空格 + 描述
+    if [[ $clean_msg == $category* ]]; then
+      echo "$clean_msg" > "$msg_file"
+    else
+      echo "$category $clean_msg" > "$msg_file"
+    fi
+    exit 0
+  fi
+done
