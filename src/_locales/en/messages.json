@@ -1,0 +1,17 @@
+{
+  "name": {
+    "message": "Light Tab"
+  },
+  "description": {
+    "message": "Light tab page extension"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "clear": {
+    "message": "Clear"
+  }
+}

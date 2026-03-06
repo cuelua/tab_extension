@@ -1,0 +1,17 @@
+{
+  "name": {
+    "message": "轻标签"
+  },
+  "description": {
+    "message": "轻量级标签页扩展"
+  },
+  "settings": {
+    "message": "背景设置"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "clear": {
+    "message": "清除"
+  }
+}

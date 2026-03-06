@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "轻标签",
+  "name": "__MSG_name__",
   "version": "0.1.0",
-  "description": "轻量级标签页扩展",
+  "description": "__MSG_description__",
+  "default_locale": "zh",
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
@@ -12,7 +13,7 @@
     "scripting"
   ],
   "action": {
-    "default_title": "设置背景",
+    "default_title": "__MSG_settings__",
     "default_popup": "popup.html"
   },
   "icons": {

@@ -8,6 +8,27 @@ let lastUpdateTime = 0;
 const THROTTLE_DELAY = 16;
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
 const COMPRESSION_STEPS = [0.9, 0.8, 0.7, 0.6, 0.5];
+
+// 多语言支持函数
+function getMessage(key) {
+  return chrome.i18n.getMessage(key) || key;
+}
+
+// 初始化多语言
+function initI18n() {
+  // 更新标题
+  document.getElementById('title').textContent = getMessage('settings');
+  document.getElementById('settings').textContent = getMessage('settings');
+  
+  // 更新带 i18n 类的元素
+  document.querySelectorAll('.i18n').forEach(el => {
+    const key = el.getAttribute('data-key');
+    if (key) {
+      el.textContent = getMessage(key);
+    }
+  });
+}
+
 const elements = {
   previewContent: document.getElementById("previewContent"),
   previewUpload: document.getElementById("previewUpload"),
@@ -233,3 +254,6 @@ chrome.storage.local.get(["bgData", "focusPoint"], (data) => {
     updatePreview(data.bgData, false);
   }
 });
+
+// 初始化多语言
+initI18n();
